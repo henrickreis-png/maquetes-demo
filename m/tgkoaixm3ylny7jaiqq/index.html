@@ -1,13 +1,17 @@
 <!doctype html>
 <!-- MOLDURA DE APARELHOS v1: mostra qualquer maquete, app ou site em PC, tablet e celular, com a largura REAL de cada um.
      Com link: moldura-aparelhos.html?comeca=tablet&src=LINK (src vai sempre por último). Arquivo único: quem preenche é o maquete.cjs. Como usar: LEIA.md -->
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Portal Kinata, Hoje (maquete)</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Maquete nos aparelhos</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#17191b;color:#f0eeea;font:500 15px/1.35 system-ui,"Segoe UI",sans-serif}
 body{display:flex;flex-direction:column}[hidden]{display:none!important}
-#barra{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 4px;padding:3px 6px}
-#barra i{width:1px;height:20px;margin:0 6px;background:#ffffff33}#med{min-width:9.5em;padding:0 8px;color:#b9bcbe;font-size:14px;font-variant-numeric:tabular-nums}
-button{min-height:44px;padding:0 13px;border:0;border-radius:9px;background:none;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}
+#topo{flex:none;display:flex;align-items:center;gap:1px;width:max-content;max-width:100vw;margin:0 auto;padding:0 4px;overflow-x:auto;scrollbar-width:none;background:#17191b;border-radius:0 0 9px 9px;z-index:3;font-size:12.5px}
+#topo::-webkit-scrollbar{display:none}#barra,#jeitos{display:contents}
+.cheia #topo{position:fixed;top:0;left:50%;transform:translateX(-50%);background:#17191bf2;opacity:.96;box-shadow:0 1px 6px #0006}.cheia #topo:hover,.cheia #topo:focus-within{opacity:1}
+.fino #barra,.fino #jeitos{display:none!important}
+#topo i{flex:none;width:1px;height:12px;margin:0 4px;background:#ffffff33}#med{padding:0 6px;color:#b9bcbe;font-variant-numeric:tabular-nums;white-space:nowrap}
+button{flex:none;min-height:24px;padding:0 9px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}
+@media(pointer:coarse){button{min-height:30px}}
 button:hover{background:#ffffff1c}button[aria-pressed=true]{background:#f0eeea;color:#17191b;font-weight:700}button:disabled{opacity:.35;cursor:default;background:none}
 :focus-visible{outline:2px solid #8ec7ff;outline-offset:-2px}
 #palco{flex:1;min-height:0;position:relative}#quadro{position:absolute;left:0;top:0;transform-origin:0 0;background:#0b0c0d}
@@ -15,11 +19,10 @@ button:hover{background:#ffffff1c}button[aria-pressed=true]{background:#f0eeea;c
 #volta,#dica{position:fixed;z-index:2;background:#17191bee;border-radius:10px}#volta{right:8px;bottom:8px;opacity:.45}#volta:hover,#volta:focus-visible{opacity:1}
 #dica{left:50%;bottom:64px;transform:translateX(-50%);width:max-content;max-width:90vw;padding:11px 16px;text-align:center}
 #pede{margin:auto;padding:24px;width:min(560px,100%);display:grid;gap:12px}#pede div{display:flex;gap:8px;flex-wrap:wrap}#pede input{flex:1 1 240px;min-height:44px;padding:0 12px;border:1px solid #ffffff55;border-radius:9px;background:#0b0c0d;color:inherit;font:inherit;font-size:16px}#pede button{background:#f0eeea;color:#17191b}
-#jeitos{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;padding:0 6px 4px}.cheia :is(#barra,#jeitos){display:none}
-@media(max-width:700px){#barra i,#med{display:none}button{padding:0 10px}}
+#pede button,#volta{min-height:44px;font-size:15px;padding:0 13px;border-radius:9px}
+@media(max-width:700px){#med{display:none}button{padding:0 8px}}
 </style></head><body>
-<div id="barra" role="toolbar" aria-label="Aparelho"></div>
-<div id="jeitos" role="group" aria-label="Opções para comparar" hidden></div>
+<div id="topo"><div id="barra" role="toolbar" aria-label="Aparelho"></div><div id="jeitos" role="group" aria-label="Opções para comparar" hidden></div></div>
 <main id="palco" hidden><div id="quadro"><iframe id="tela" title="Maquete" allow="fullscreen"></iframe></div></main>
 <form id="pede" hidden><label for="link" id="recado">Cole o link que você quer ver em PC, tablet e celular</label><div><input id="link" inputmode="url" autocomplete="off" placeholder="https://"><button>Abrir</button></div></form>
 <button id="volta" hidden>Sair da tela cheia</button><div id="dica" role="status" hidden></div>
@@ -32,7 +35,8 @@ const tem=(A.so||(busca.match(/[?&#]so=([^&]+)/)||[])[1]||'pc,grande,tablet,celu
 let qual=(busca.match(/[?&#]comeca=(\w+)/)||[])[1]||A.comeca,deitado=false,cheia=false,vivo=false,relogio
 if(!tem.includes(qual))qual=tem[0]
 // reconhece o aparelho de quem abre (so se o link nao pediu um): celular, tablet, PC grande ou PC
-let auto=false;if(!/[?&#]comeca=/.test(busca)){const toque=matchMedia('(pointer:coarse)').matches,menor=Math.min(screen.width,screen.height),pick=toque?(menor<600?'celular':'tablet'):(innerWidth>=1700?'grande':'pc');if(tem.includes(pick)){qual=pick;auto=toque}else if(toque){auto=true}}
+const toque=matchMedia('(pointer:coarse)').matches,aquiQual=()=>toque?(Math.min(screen.width,screen.height)<600?'celular':'tablet'):(innerWidth>=1700?'grande':'pc')
+let auto=false;if(!/[?&#]comeca=/.test(busca)){const pick=aquiQual();if(tem.includes(pick)){qual=pick;auto=toque}else if(toque){auto=true}}
 // o link: vem no endereço (src por último, pode ter ? e & dentro) ou do maquete.cjs; só http, https ou arquivo vizinho
 let src=(busca.match(/[?&#]src=(.+)$/)||[])[1]||A.src||'';if(src&&!/[:\/?]/.test(src))src=decodeURIComponent(src)
 const serve=l=>{try{const p=new URL(l,location.href).protocol;return p==='http:'||p==='https:'||(p==='file:'&&location.protocol==='file:')}catch{return !/^\s*\w+:/.test(l)}}
@@ -40,13 +44,16 @@ if(src&&!serve(src))src=''
 // maquete grande vem comprimida (data-gz, quem faz é o maquete.cjs): abre aqui mesmo, sem rede
 const cru=$('maquete'),texto=cru.dataset.gz===undefined?cru.textContent.replace(/<~(\/script|!--)/gi,'<$1'):await(async()=>new Response(new Blob([Uint8Array.from(atob(cru.textContent.trim()),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text())().catch(()=>'<meta charset="utf-8"><p>Este navegador é antigo demais para abrir a maquete. Use o Chrome ou o Edge atualizado.')
 const bt=(t,d,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;Object.assign(b.dataset,d);b.onclick=fn;$('barra').append(b);return b},risco=()=>$('barra').append(document.createElement('i'))
-tem.forEach(n=>bt(TODOS[n][0],{t:n},()=>{qual=n;cabe()}));risco()
+const orienta=()=>{deitado=matchMedia('(orientation:landscape)').matches;cabe()}
+if(toque){bt('Este',{aqui:1},()=>{auto=true;const p=aquiQual();if(tem.includes(p))qual=p;orienta()});risco()}
+tem.forEach(n=>bt(TODOS[n][0],{t:n},()=>{qual=n;auto=false;cabe()}));risco()
 const gira=tem.some(n=>n==='tablet'||n==='celular')&&bt('Girar',{gira:1},()=>{deitado=!deitado;cabe()})
-bt('Tela cheia',{cheia:1},()=>liga());bt('Nova janela',{nova:1},()=>nova())
+const bCheia=bt('Tela cheia',{cheia:1},()=>{if(document.fullscreenElement)document.exitFullscreen();else if(cheia&&!auto)poe(false);else liga()}),bNova=bt('Nova janela',{nova:1},()=>nova())
 // opções de visual para comparar (opcoes= do maquete.cjs): trocam um atributo do body da maquete
 const J=A.opcoes;let jeito=J&&J.lista[0][0]
 if(J)J.lista.forEach(([v,n])=>{const x=bt(n,{j:v},()=>{jeito=v;cabe()});$('jeitos').append(x)})
 const med=document.createElement('span');med.id='med';$('barra').append(med)
+const rec=document.createElement('button');rec.id='rec';rec.type='button';rec.textContent='▴';rec.title='Esconder os botões';rec.setAttribute('aria-label','Esconder ou mostrar os botões');rec.onclick=()=>{const q=$('topo').classList.toggle('fino');rec.textContent=q?'▾':'▴'};$('topo').append(rec)
 const movel=()=>qual==='tablet'||qual==='celular',tam=()=>{const[,w,h]=TODOS[qual];return movel()&&deitado?[h,w]:[w,h]}
 function cabe(){
   let[w,h]=tam();const P=$('palco'),W=P.clientWidth,H=P.clientHeight,m=movel(),b=m&&!cheia?10:0,s=cheia?0:6
@@ -56,8 +63,10 @@ function cabe(){
   q.width=w+2*b+'px';q.height=h+2*b+'px';q.padding=b+'px';q.borderRadius=b?'30px':0;f.style.borderRadius=b?'20px':0
   q.transform=`translate(${(W-(w+2*b)*e)/2}px,${(H-(h+2*b)*e)/2}px) scale(${e})`
   med.textContent=`${w} x ${h}, em ${Math.round(e*100)}%`
-  document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===qual))
-  if(gira){gira.disabled=!m;gira.setAttribute('aria-pressed',m&&deitado)}
+  document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===qual&&!auto))
+  const ab=document.querySelector('[data-aqui]');if(ab)ab.setAttribute('aria-pressed',auto)
+  bCheia.textContent=document.fullscreenElement||(cheia&&!auto)?'Sair da tela cheia':'Tela cheia';bNova.hidden=auto;med.hidden=auto
+  if(gira){gira.hidden=auto;gira.disabled=!m;gira.setAttribute('aria-pressed',m&&deitado)}
   if(J){$('jeitos').hidden=!!(J.em&&!J.em.includes(movel()&&deitado?qual+'-deitado':qual));document.querySelectorAll('[data-j]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.j===jeito))}
   rolagem()}
 // tablet e celular não têm barra de rolagem larga: ela roubaria 15 px da largura e mudaria o desenho
@@ -65,10 +74,10 @@ const CSS='html,html *{scrollbar-width:none!important}'
 function rolagem(){const m=movel();if(texto){try{f.contentWindow.postMessage({mqMovel:m,mqJeito:J&&[J.attr,jeito]},'*')}catch{}return}
   try{const d=f.contentDocument;if(J)d.body.setAttribute(J.attr,jeito);let s=d.getElementById('mq-rolagem');if(m&&!s){s=d.createElement('style');s.id='mq-rolagem';s.textContent=CSS;d.head.append(s)}else if(!m&&s)s.remove()}catch{}}
 function avisa(t){$('dica').textContent=t;$('dica').hidden=false;clearTimeout(relogio);relogio=setTimeout(()=>$('dica').hidden=true,6000)}
-function poe(v,planoB){cheia=v;R.classList.toggle('cheia',v);$('volta').hidden=!(v&&planoB);if(v&&planoB)avisa('Para tela cheia de verdade, abra no navegador e aperte F11.');else $('dica').hidden=true;cabe()}
-async function liga(){try{if(!document.fullscreenEnabled)throw 0;await R.requestFullscreen();poe(true,false)}catch{poe(true,true)}}
-$('volta').onclick=()=>poe(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&cheia&&!document.fullscreenElement)poe(false)})
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&cheia)poe(false)})
+function poe(v,planoB){cheia=v;R.classList.toggle('cheia',v);$('volta').hidden=true;if(v&&planoB)avisa('Para tela cheia de verdade, abra no navegador e aperte F11.');else $('dica').hidden=true;cabe()}
+async function liga(){try{if(!document.fullscreenEnabled)throw 0;await R.requestFullscreen();poe(true,false)}catch{if(auto)avisa('Este aparelho não deixa a tela cheia por aqui. Abra no navegador.');else poe(true,true)}}
+$('volta').onclick=()=>poe(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&cheia&&!auto&&!document.fullscreenElement)poe(false)})
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&cheia&&!auto)poe(false);else cabe()})
 function nova(){const[w,h]=tam();let j=null;try{const u=texto?URL.createObjectURL(new Blob([texto],{type:'text/html;charset=utf-8'})):new URL(src,document.baseURI).href;j=window.open(u,'_blank',`popup,width=${w},height=${h}`)}catch{}if(!j)avisa('Aqui não dá para abrir outra janela. Abra este arquivo no navegador.')}
 function mostra(){$('pede').hidden=true;$('barra').hidden=false;$('palco').hidden=false;cabe()}
 function abre(){
@@ -82,5 +91,5 @@ function abre(){
   setTimeout(()=>{if(!vivo){document.open();document.write(texto);document.close()}},12000) // quadro dentro de quadro proibido: mostra a maquete sem a moldura
 }
 $('pede').onsubmit=e=>{e.preventDefault();let l=$('link').value.trim();if(l&&!/^https?:\/\//i.test(l)&&/^[\w-]+(\.[\w-]+)+/.test(l))l='https://'+l;if(!l||!serve(l)){$('recado').textContent='Esse link não abre. Cole o endereço completo, começando com https://';return}src=l;abre()}
-new ResizeObserver(cabe).observe($('palco'));abre();if(auto){const orienta=()=>{deitado=matchMedia('(orientation:landscape)').matches;cabe()};cheia=true;R.classList.add('cheia');$('volta').hidden=true;orienta();addEventListener('resize',orienta)}
+new ResizeObserver(cabe).observe($('palco'));abre();if(toque)addEventListener('resize',()=>{if(auto)orienta()});if(auto){cheia=true;R.classList.add('cheia');orienta()}
 })()</script></body></html>
