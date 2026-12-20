@@ -51,7 +51,7 @@ const movel=()=>qual==='tablet'||qual==='celular',tam=()=>{const[,w,h]=TODOS[qua
 function cabe(){
   let[w,h]=tam();const P=$('palco'),W=P.clientWidth,H=P.clientHeight,m=movel(),b=m&&!cheia?10:0,s=cheia?0:6
   // aberto no próprio aparelho, em tela cheia: usa a tela dele de verdade
-  if(cheia&&matchMedia('(pointer:coarse)').matches&&Math.abs(W-w)<w*.15&&Math.abs(H-h)<h*.25){w=W;h=H}
+  if(cheia&&(auto||matchMedia('(pointer:coarse)').matches&&Math.abs(W-w)<w*.15&&Math.abs(H-h)<h*.25)){w=W;h=H}
   const e=Math.min((W-2*s)/(w+2*b),(H-2*s)/(h+2*b),m?1:9),q=$('quadro').style
   q.width=w+2*b+'px';q.height=h+2*b+'px';q.padding=b+'px';q.borderRadius=b?'30px':0;f.style.borderRadius=b?'20px':0
   q.transform=`translate(${(W-(w+2*b)*e)/2}px,${(H-(h+2*b)*e)/2}px) scale(${e})`
