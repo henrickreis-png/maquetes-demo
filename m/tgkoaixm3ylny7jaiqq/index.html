@@ -13,7 +13,7 @@ body{display:flex;flex-direction:column}[hidden]{display:none!important}
 button{flex:none;min-height:28px;padding:0 13px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer;white-space:nowrap;transition:background .15s}
 #topo button[aria-pressed=true]{background:linear-gradient(#f7e9c1,#e3c37b);color:#2b2313;font-weight:700;box-shadow:0 1px 3px #0005,inset 0 1px 0 #fff8}
 #topo #rec{width:28px;padding:0;border-radius:50%;background:#ffffff14;font-size:12px}
-@media(pointer:coarse){#topo button{min-height:32px}#topo #rec{width:32px}}
+@media(pointer:coarse){#topo button{min-height:30px}#topo #rec{width:30px}#topo{padding-top:2px;padding-bottom:4px}}
 button:hover{background:#ffffff1c}button[aria-pressed=true]{background:#f0eeea;color:#17191b;font-weight:700}button:disabled{opacity:.35;cursor:default;background:none}
 :focus-visible{outline:2px solid #8ec7ff;outline-offset:-2px}
 #palco{flex:1;min-height:0;position:relative}#quadro{position:absolute;left:0;top:0;transform-origin:0 0;background:#0b0c0d}
@@ -22,7 +22,7 @@ button:hover{background:#ffffff1c}button[aria-pressed=true]{background:#f0eeea;c
 #dica{left:50%;bottom:64px;transform:translateX(-50%);width:max-content;max-width:90vw;padding:11px 16px;text-align:center}
 #pede{margin:auto;padding:24px;width:min(560px,100%);display:grid;gap:12px}#pede div{display:flex;gap:8px;flex-wrap:wrap}#pede input{flex:1 1 240px;min-height:44px;padding:0 12px;border:1px solid #ffffff55;border-radius:9px;background:#0b0c0d;color:inherit;font:inherit;font-size:16px}#pede button{background:#f0eeea;color:#17191b}
 #pede button,#volta{min-height:44px;font-size:15px;padding:0 13px;border-radius:9px}
-@media(max-width:900px){#topo{font-size:13px;gap:6px}#topo button{padding:0 9px}}
+@media(max-width:900px){#topo{font-size:12.5px;gap:5px;padding-left:6px;padding-right:6px}#topo button{padding:0 6px}}
 @media(max-width:700px){#med{display:none}#topo{gap:6px;padding:4px 6px 6px}#topo button{padding:0 10px}}
 </style></head><body>
 <div id="topo"><div id="barra" role="toolbar" aria-label="Aparelho"></div><div id="jeitos" role="group" aria-label="Opções para comparar" hidden></div></div>
